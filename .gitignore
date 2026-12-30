@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+exceptions.csv
+.~lock.*#
+build/
+dist/
+*.spec
