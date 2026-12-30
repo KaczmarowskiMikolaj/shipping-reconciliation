@@ -1,8 +1,20 @@
 # Shipping Reconciliation
 
+[![Python tests](https://github.com/KaczmarowskiMikolaj/shipping-reconciliation/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/KaczmarowskiMikolaj/shipping-reconciliation/actions/workflows/tests.yml)
+
 A Python tool for Windows and the command line that compares store orders with warehouse shipments
 and writes a CSV report of discrepancies. The bundled
 [orders](data/orders.csv) and [shipments](data/shipments.csv) are fictional.
+
+## Example report
+
+| Order | Issue | Follow-up |
+|---|---|---|
+| `009999` | `SHIPMENT_WITHOUT_ORDER` | Check the order reference in the warehouse export. |
+| `001001` | `OVERDUE_UNSHIPPED` | Ask the warehouse to confirm the shipment status. |
+
+These are the two rows produced by the bundled exports at
+`2026-12-30T08:00:00+00:00`.
 
 ## Windows desktop app
 
@@ -35,9 +47,7 @@ python .\read_orders.py --as-of 2026-12-30T08:00:00+00:00
 Get-Content .\exceptions.csv
 ```
 
-The sample yields `SHIPMENT_WITHOUT_ORDER` for `009999` and
-`OVERDUE_UNSHIPPED` for `001001`. The current UTC time is used when
-`--as-of` is omitted.
+The current UTC time is used when `--as-of` is omitted.
 
 ```powershell
 python .\read_orders.py --orders .\data\orders.csv --shipments .\data\shipments.csv --output .\exceptions.csv
