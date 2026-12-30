@@ -6,6 +6,8 @@ and writes a CSV report of discrepancies. The bundled
 
 ## Windows desktop app
 
+**[Download Shipping Reconciliation v0.1.0 for Windows (64-bit)](https://github.com/KaczmarowskiMikolaj/shipping-reconciliation/releases/download/v0.1.0/Shipping-Reconciliation.exe)**
+
 Open `Shipping-Reconciliation.exe`. Select the orders and shipments CSVs,
 choose an output file, and click **Generuj raport**. The app displays the
 result and lets you open the report folder. **Wczytaj przykład** selects the
@@ -21,7 +23,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build-windows.ps1
 ```
 
 The output is `dist/Shipping-Reconciliation.exe`. Build output is ignored by
-Git. A tagged GitHub Release can distribute the executable alongside the source.
+Git. Published builds are available on the [Releases page](https://github.com/KaczmarowskiMikolaj/shipping-reconciliation/releases).
 
 ## Run from the command line
 
